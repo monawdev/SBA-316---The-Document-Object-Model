@@ -1,4 +1,4 @@
-Productivity Hub
+# Productivity Hub
 
 A interactive task manager web app that can help users stay organized throughout the day.
 

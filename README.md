@@ -14,10 +14,7 @@ Productivity Hub allows users to add, complete, and delete tasks while saving pr
 - Delete individual tasks
 - Clear all tasks
 - Task counter
-- Motivational quotes
+- Motivational quote
 - Dark mode toggle
-- Saves data with local storage
-- Input validation
-- Responsive design
 
 

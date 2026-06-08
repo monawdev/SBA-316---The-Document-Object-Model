@@ -1,12 +1,27 @@
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
-const taskList = document.querySelector("#taskList");
-const taskCount = document.querySelector("#taskCount");
-const themeBtn = document.querySelector("#themeBtn");
-const clearBtn = document.querySelector("#clearBtn");
-const error = document.querySelector("#error");
+const taskList = document.getElementById("taskList");
+const taskCount = document.getElementById("taskCount");
+const themeBtn = document.getElementById("themeBtn");
+const clearBtn = document.getElementById("clearBtn");
+const error = document.getElementById("error");
+const quote = document.getElementById("quote");
 
-window.addEventListener("load", loadTasks);
+const quotes = [
+  "Success is the sum of small efforts repeated daily.",
+  "Discipline beats motivation.",
+  "Small progress is still progress.",
+  "Dream big. Start small.",
+  "The secret of getting ahead is getting started.",
+  "Your future is created by what you do today."
+];
+
+quote.textContent =
+  quotes[Math.floor(Math.random() * quotes.length)];
+
+window.addEventListener("load", () => {
+  loadTasks();
+});
 
 taskForm.addEventListener("submit", addTask);
 
@@ -28,7 +43,8 @@ function addTask(event) {
   const text = taskInput.value.trim();
 
   if (text.length < 3) {
-    error.textContent = "Task must be at least 3 characters.";
+    error.textContent =
+      "Task must contain at least 3 characters.";
     return;
   }
 
@@ -45,22 +61,28 @@ function addTask(event) {
 function createTask(text, completed) {
   const li = document.createElement("li");
 
-  const span = document.createElement("span");
-  span.textContent = text;
+  const taskText = document.createElement("span");
+  taskText.textContent = text;
 
-  const completeBtn = document.createElement("button");
-  completeBtn.textContent = "Complete";
-  completeBtn.type = "button";
+  const buttonContainer =
+    document.createElement("div");
 
-  const deleteBtn = document.createElement("button");
-  deleteBtn.textContent = "Delete";
-  deleteBtn.type = "button";
+  buttonContainer.classList.add("task-buttons");
 
-  const buttonContainer = document.createElement("div");
+  const completeBtn =
+    document.createElement("button");
+
+  completeBtn.textContent = "✅ Complete";
+
+  const deleteBtn =
+    document.createElement("button");
+
+  deleteBtn.textContent = "❌ Delete";
+
   buttonContainer.appendChild(completeBtn);
   buttonContainer.appendChild(deleteBtn);
 
-  li.appendChild(span);
+  li.appendChild(taskText);
   li.appendChild(buttonContainer);
 
   if (completed) {
@@ -84,69 +106,112 @@ function createTask(text, completed) {
 }
 
 function updateCount() {
-  const tasks = document.querySelectorAll("#taskList li");
+  const tasks =
+    document.querySelectorAll("#taskList li");
+
   taskCount.textContent = tasks.length;
 }
 
 function saveTasks() {
   const tasks = [];
 
-  document.querySelectorAll("#taskList li").forEach(task => {
-    tasks.push({
-      text: task.querySelector("span").textContent,
-      completed: task.classList.contains("completed")
+  document
+    .querySelectorAll("#taskList li")
+    .forEach(task => {
+      tasks.push({
+        text:
+          task.querySelector("span").textContent,
+        completed:
+          task.classList.contains("completed")
+      });
     });
-  });
 
-  localStorage.setItem("tasks", JSON.stringify(tasks));
+  localStorage.setItem(
+    "tasks",
+    JSON.stringify(tasks)
+  );
 }
 
 function loadTasks() {
-  const savedTasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  const savedTasks =
+    JSON.parse(localStorage.getItem("tasks"))
+    || [];
 
-  const fragment = document.createDocumentFragment();
+  const fragment =
+    document.createDocumentFragment();
 
   savedTasks.forEach(task => {
     const li = document.createElement("li");
 
-    const span = document.createElement("span");
-    span.textContent = task.text;
+    const taskText =
+      document.createElement("span");
 
-    const completeBtn = document.createElement("button");
-    completeBtn.textContent = "Complete";
-    completeBtn.type = "button";
+    taskText.textContent = task.text;
 
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-    deleteBtn.type = "button";
+    const buttonContainer =
+      document.createElement("div");
 
-    const buttonContainer = document.createElement("div");
-    buttonContainer.appendChild(completeBtn);
-    buttonContainer.appendChild(deleteBtn);
+    buttonContainer.classList.add(
+      "task-buttons"
+    );
 
-    li.appendChild(span);
+    const completeBtn =
+      document.createElement("button");
+
+    completeBtn.textContent =
+      "✅ Complete";
+
+    const deleteBtn =
+      document.createElement("button");
+
+    deleteBtn.textContent =
+      "❌ Delete";
+
+    buttonContainer.appendChild(
+      completeBtn
+    );
+
+    buttonContainer.appendChild(
+      deleteBtn
+    );
+
+    li.appendChild(taskText);
     li.appendChild(buttonContainer);
 
     if (task.completed) {
       li.classList.add("completed");
     }
 
-    completeBtn.addEventListener("click", () => {
-      li.classList.toggle("completed");
-      saveTasks();
-    });
+    completeBtn.addEventListener(
+      "click",
+      () => {
+        li.classList.toggle(
+          "completed"
+        );
 
-    deleteBtn.addEventListener("click", () => {
-      if (confirm("Delete this task?")) {
-        li.remove();
         saveTasks();
-        updateCount();
       }
-    });
+    );
+
+    deleteBtn.addEventListener(
+      "click",
+      () => {
+        if (
+          confirm(
+            "Delete this task?"
+          )
+        ) {
+          li.remove();
+          saveTasks();
+          updateCount();
+        }
+      }
+    );
 
     fragment.appendChild(li);
   });
 
   taskList.appendChild(fragment);
+
   updateCount();
 }

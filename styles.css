@@ -1,47 +1,138 @@
-body {
-  font-family: Arial, sans-serif;
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 20px;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-h1 {
+body {
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+  background-image: url("https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.hero {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+
+.quote-card {
+  max-width: 800px;
+  margin: auto;
+  margin-bottom: 25px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 15px;
+  color: white;
   text-align: center;
 }
 
+.gif-container {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.gif-container img {
+  width: 300px;
+  border-radius: 20px;
+}
+
+#themeBtn,
+#clearBtn {
+  display: block;
+  margin: 15px auto;
+}
+
 form {
+  max-width: 800px;
+  margin: auto;
   display: flex;
   gap: 10px;
 }
 
 input {
   flex: 1;
-  padding: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
 }
 
 button {
-  padding: 10px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
   cursor: pointer;
+  transition: 0.3s;
 }
 
-li {
+button:hover {
+  transform: scale(1.05);
+}
+
+.stats {
+  text-align: center;
+  color: white;
+  margin: 20px;
+}
+
+#taskList {
+  max-width: 800px;
+  margin: auto;
+  list-style: none;
+}
+
+#taskList li {
+  background: rgba(255,255,255,0.85);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
   display: flex;
   justify-content: space-between;
-  margin-top: 10px;
-  padding: 10px;
-  border: 1px solid black;
+  align-items: center;
+}
+
+.task-buttons {
+  display: flex;
+  gap: 10px;
 }
 
 .completed {
   text-decoration: line-through;
-  opacity: 0.6;
-}
-
-.dark {
-  background: black;
-  color: white;
+  opacity: 0.5;
 }
 
 #error {
-  color: red;
+  text-align: center;
+  color: yellow;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.dark {
+  background: #111;
+  background-image: none;
+  color: white;
+}
+
+.dark .quote-card {
+  background: rgba(255,255,255,0.08);
+}
+
+.dark #taskList li {
+  background: #333;
+  color: white;
 }
